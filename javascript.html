@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Validation</title>
+</head>
+<body>
+
+<form onsubmit="return validate(this);">
+
+    <label>Username</label>
+    <input type="text" name="username">
+    <span id="usernameErrMsg" style="color:red"></span>
+
+    <br><br>
+
+    <label>Password</label>
+    <input type="password" name="password">
+    <span id="passwordErrMsg" style="color:red"></span>
+
+    <br><br>
+
+    <input type="submit">
+
+</form>
+
+<script>
+
+function validate(x){
+
+    let username = x.username.value;
+    let password = x.password.value;
+
+    document.getElementById("usernameErrMsg").innerHTML = "";
+    document.getElementById("passwordErrMsg").innerHTML = "";
+
+    let flag = true;
+
+    
+    if(username == ""){
+        document.getElementById("usernameErrMsg").innerHTML = "Username is empty";
+        flag = false;
+    }
+
+    
+    if(password == ""){
+        document.getElementById("passwordErrMsg").innerHTML = "Password is empty";
+        flag = false;
+    }
+    else if(password.length < 8){
+        document.getElementById("passwordErrMsg").innerHTML = "Minimum 8 characters";
+        flag = false;
+    }
+    else if(password.match(/[A-Z]/) == null){
+        document.getElementById("passwordErrMsg").innerHTML = "Add one uppercase letter";
+        flag = false;
+    }
+    else if(password.match(/[a-z]/) == null){
+        document.getElementById("passwordErrMsg").innerHTML = "Add one lowercase letter";
+        flag = false;
+    }
+
+    return flag;
+}
+
+</script>
+
+</body>
+</html>
